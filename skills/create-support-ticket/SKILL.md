@@ -43,7 +43,7 @@ Call `tickets_query` with no action to list its actions and inputs. Status chang
 ## How to create
 
 1. `tickets_query` (action `list_tickets`) first. If an open ticket already covers this, `tickets_execute` (action `reply_to_ticket`) instead of a duplicate.
-2. `create_ticket` with the subject and body above. Always include Call IDs and agent IDs in the body when you have them.
+2. Show the user the subject and body (or the reply), and on their OK `create_ticket`. Always include Call IDs and agent IDs in the body when you have them.
 3. Return the ticket ID and a one-line summary of what you filed.
 4. If create fails or no ticket tool is available, say so and point them to https://docs.voicelogica.ai/support/ or support@voicelogica.ai — tell them to include the same Call IDs.
 

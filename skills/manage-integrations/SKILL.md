@@ -31,7 +31,7 @@ Never paste live API tokens, refresh tokens, or client secrets into chat. Ask th
 
 **ERP:** Soft1, Galaxy Drugstore, Galaxy ERP, Pylon, Entersoft. See `manage-erp`. Cloud URL vs On-prem SSH tunnel.
 
-**Calendar / contacts / chat:** Google Calendar is the agent **Appointments** tab (company Google login) — not an Integrations card. Google Meet, Google Chat, and Microsoft 365 are Integrations. See `manage-calendar-google-microsoft`.
+**Calendar / contacts / chat:** Google Calendar is the agent **Appointments** tab (company Google login) — not an Integrations card. Google Meet and Microsoft 365 are Integrations. See `manage-calendar-google-microsoft`.
 
 **Messaging:** SMS senders, Viber. See `manage-sms`. These are messaging channels, not Integration keys.
 
@@ -53,7 +53,7 @@ Splynx is admin-only. See `manage-erp`.
 
 If an OAuth integration shows `needsReconnect` (Google, Microsoft, HubSpot, Shopify, Salesforce, and similar):
 
-1. Disconnect the integration (`connect_integration` with step `disconnect`).
+1. With the user's OK (the agent's tool stops working until it is reconnected), disconnect the integration (`connect_integration` with step `disconnect`).
 2. Reconnect and finish the provider consent screen.
 3. Re-enable the agent tool if it dropped.
 4. Test with a new Call ID.

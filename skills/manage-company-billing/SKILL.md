@@ -15,6 +15,8 @@ Company:
 - `team_query` (actions `list_company_users`, `list_invitations`, `get_seats`)
 - `team_execute` (actions `invite_member`, `revoke_invitation`, `set_user_seat`, `request_company_access`, `buy_seats` — returns a billing page link, see Purchases)
 - `query_user_action` / `execute_user_action` for members
+
+Inviting, removing or changing a member's seat or role affects real people and the bill: say who and what, and ask first.
 - `get_caller_card_settings` / `update_caller_card_settings`
 - `get_mcp_settings` / `update_mcp_settings`
 - `get_associate`
@@ -27,7 +29,7 @@ Billing:
 - `list_plans`
 - `upgrade_plan` — returns a billing page link, see Purchases
 - `billing_query` (actions `get_subscription`, `list_add_ons`, `get_payment_method`, `get_low_balance_alert`)
-- `billing_execute` (actions `cancel_subscription`, `resume_subscription`, `set_company_vat`, `set_low_balance_alert`)
+- `billing_execute` (actions `cancel_subscription` (ask first: say what the company loses and when), `resume_subscription`, `set_company_vat`, `set_low_balance_alert`)
 
 Any `<area>_query` called with no action lists that area's actions and inputs. Do that instead of guessing action names.
 
@@ -67,7 +69,7 @@ UI gates are API-driven per company. `billing_query` (action `get_subscription`)
 
 Minute pools are separate: AI minutes (agent talk time), analysis minutes (post-call / post-transfer analysis), and **telephony provider credits** (PSTN outbound / failover). Attended transfer adds an extra outbound leg that can use AI minutes.
 
-Inbound minutes on a plan do **not** include unlimited PSTN outbound. Outbound needs `allow-outbound-calls` **and** provider credits (`manage-calls-campaigns`).
+Inbound minutes on a plan do **not** include unlimited PSTN outbound. Outbound needs `allow-outbound-calls` **and** provider credits (`manage-calls`).
 
 A plan with `seconds: 0` (including a container / inactive plan) rejects calls as busy. Quote `endCallReason` from `get_calls`. Do not debug SIP first.
 
