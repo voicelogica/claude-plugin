@@ -5,11 +5,10 @@ description: Connect Google or Microsoft calendar and contacts, sync Google Cont
 
 # Manage Google and Microsoft calendar
 
-Calendar, video meetings, and chat are three different products. Do not treat a working Calendar OAuth as Meet or Chat.
+Calendar and video meetings are different products. Do not treat a working Calendar OAuth as Meet.
 
 - **Calendar** = events and free/busy. Google Calendar is configured on the agent **Appointments** tab (company Google login) — not an Integrations card. Needs plan feature `google-calendar` plus the `schedule_appointment` tool.
 - **Meet** = video meeting links / recording ingest (Integrations → Google Meet). Not created just because Calendar is connected, and it does not fix booking.
-- **Chat** = Google Chat, connected with `connect_integration` (provider `google_chat`). Calendar OAuth alone is not Chat.
 - **Outlook / Microsoft 365** calendar and contacts exist as their own connection (`outlook` agent tool). Do not tell the user they must use Google.
 
 ## MCP tools
@@ -26,9 +25,7 @@ Calendar:
 - `calendar_execute` (action `create_calendar_event`)
 - `calendar_execute` (action `update_calendar_event`)
 
-Google Chat:
-
-- `connect_integration` (provider `google_chat`)
+An event with other attendees sends them invitations: show the time, title and attendees and ask before creating or changing it.
 
 Agent appointment config:
 
@@ -43,7 +40,7 @@ Limits: appointment future days 1–365; caller verification attempts 1–10; ve
 ## 3-layer rule
 
 1. Connect Google or Microsoft on the company (OAuth). Some Microsoft tenants need admin consent.
-2. Enable `schedule_appointment` (and connect Chat if they asked for Chat).
+2. Enable `schedule_appointment`.
 3. Test with a Call ID. Confirm the event exists on the calendar, not only that the agent said "booked".
 
 If OAuth shows `needsReconnect`, disconnect and reconnect. Never edit the prompt to fix a dead token. Never paste live OAuth tokens into chat.
@@ -71,9 +68,6 @@ Connect Google Calendar, enable `schedule_appointment`, read `get_agent_settings
 
 **"Show my calendars / upcoming events."**
 Use `calendar_query` (action `list_calendars`) then `calendar_query` (action `list_calendar_events`). Do not invent event IDs.
-
-**"Connect Google Chat."**
-`connect_integration` (provider `google_chat`). Calendar OAuth alone is not Chat. Chat API must be enabled and the account must be Google Workspace for many orgs.
 
 **"We use Outlook, not Google."**
 Connect Microsoft / Outlook. Do not force a Google reconnect. `schedule_appointment` is the Google Calendar agent tool — say so if they need agent-side booking on Outlook.

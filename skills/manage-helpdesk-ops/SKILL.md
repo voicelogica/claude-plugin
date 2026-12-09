@@ -27,7 +27,7 @@ Read `get_agent_settings` section `tools` for the live names. Connect with `conn
 
 Call `describe_integration` first. Do not guess action names.
 
-Other helpdesk / board / payment actions go through the connected integration and the agent or workflow (`apiCall`, `emailConfig`). Email mailboxes (`messages_query` (action `list_mailboxes`), `messages_query` (action `list_emails`), `messages_query` (action `get_email`), `messages_execute` (action `send_email`)) are account email, not a Freshdesk ticket.
+Other helpdesk / board / payment actions go through the connected integration and the agent or workflow (`apiCall`, `emailConfig`). Email mailboxes (`messages_query` action `list_mailboxes`) are account email, not a Freshdesk ticket.
 
 ## Company connection fields
 

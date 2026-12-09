@@ -15,6 +15,8 @@ Use Voice Logica MCP phone tools. Do not invent numbers, SIP credentials, or age
 - `get_user_phone_setup` — the user's own devices, extension, SIP credentials, app links
 - `telephony_query` (actions `list_numbers`, `list_inbound_routes`, `get_inbound_route`, `list_outbound_routes`, `get_outbound_route`, `get_call_settings`, `get_user_call_settings`)
 - `telephony_execute` (actions `add_numbers`, `update_number`, `remove_number`, `create_inbound_route`, `update_inbound_route`, `delete_inbound_route`, `create_outbound_route`, `update_outbound_route`, `delete_outbound_route`, `update_call_settings`, `update_user_call_settings`, `send_device_setup`)
+Removing a number or deleting a route changes where real calls go: name what will change and ask first.
+
 - `pbx_query` (actions `check_pbx_connection`, `get_sip_logs`, `get_trunk_sip_logs`, `get_edge_devices`, `get_edge_installer`)
 - `pbx_execute` (actions `claim_edge_device`, `set_edge_media_ports`, `update_edge_device`)
 
@@ -102,7 +104,7 @@ Work this tree in order. Registration up is not the same as audio working.
 
 Do not rewrite the prompt for a registration or RTP failure.
 
-**Each outbound agent needs its own extension** (or port). Do not put two outbound agents on the same SIP extension. See `manage-calls-campaigns`.
+**Each outbound agent needs its own extension** (or port). Do not put two outbound agents on the same SIP extension. See `manage-calls`.
 
 ## After a change
 

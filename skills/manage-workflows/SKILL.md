@@ -14,8 +14,10 @@ The Workflows menu in the app is **admin role**. MCP workflow tools still follow
 Workflow CRUD and run:
 
 - `get_workflows` / `get_workflow`
-- `create_workflow` / `create_workflow_from_template` (SMS link, email summary) / `create_api_lookup_workflow` / `create_webhook_workflow` / `update_workflow` / `delete_workflow`
+- `create_workflow` / `create_workflow_from_template` (SMS link, email summary) / `create_api_lookup_workflow` / `update_workflow` / `delete_workflow`
 - `run_workflow` / `test_workflow`
+
+A run (and a test of a workflow with `emailConfig`, `sendSms` or `apiCall` nodes) acts for real: emails and SMS go out, APIs are called. Say what it will send or call and to whom, and wait for the user's yes. Ask before `delete_workflow`, `publish_workflow_version` and `delete_workflow_version` too.
 - `get_workflow_format` — node and trigger settings reference
 
 Triggers, nodes, switch cases, and connections:
@@ -35,12 +37,10 @@ Call `versions_query` with no action to list its actions and inputs.
 
 ## Triggers
 
-- `onAPICall` — HTTP into the workflow
 - `onCallEnd` — after the call
 - `onCallStart` — when the call starts
 - `onKeywordDetected` — keyword during the call
 - `duringCall` — mid-call automation
-- `onEmailReceived` — inbound mailbox email
 
 ## Nodes
 

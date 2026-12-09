@@ -50,7 +50,7 @@ Where things live:
 - Knowledge usage (topN, default 10): Memory
 - Hard words / STT hints: Transcription
 - Pronunciation (TTS): Pronunciation Guide on Details
-- Outbound campaign settings: Outbound tab (plan-gated)
+- Outbound settings: Outbound tab (plan-gated)
 - Calendar booking: Appointments (needs calendar tool)
 - Public share page `/w/:agentId`: Widget tab is staff/account-manager; the public page still works once enabled
 
@@ -161,7 +161,7 @@ Order of operations:
    - Blank: `create_procedure` with `name`, `trigger`, `content`.
 3. `attach_procedures` with `destination`: `"version"` saves into a numbered version to test first, `"prod"` changes the live agent at once. Ask which when the user did not say.
 4. Delete each moved section from the prompt (`edit_agent_prompt`), with the same destination, so the agent does not get the same steps twice.
-5. Test: `run_agent_scenario` with `agentVersionId`. Each load shows in the call as a `load_procedure` tool row, so a scenario can expect it in `expectedToolCalls`. Then `versions_execute` (action `publish_agent_version`).
+5. Test: `run_agent_scenario` with `agentVersionId`. Each load shows in the call as a `load_procedure` tool row, so a scenario can expect it in `expectedToolCalls`. Then, once the user has seen the results and says to make it live, `versions_execute` (action `publish_agent_version`).
 
 Writing them:
 
