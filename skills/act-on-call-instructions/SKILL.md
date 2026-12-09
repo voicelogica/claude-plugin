@@ -41,7 +41,7 @@ Then wait for the user to say which proposals to carry out, and how. Do only wha
 What this plugin can do:
 - **A callback or reminder:** `create_task` with `assignedUserId` = `createdByUserId`, `contactId`, `sourceCallId` = the call's `id`, `kind: "callback"` for a call back, and `dueAt` when a time was named. Look at `list_tasks` first so you don't add a second one.
 - **A meeting:** the calendar tools (`manage-calendar-google-microsoft`). Show the time, title and attendees first: attendees get an invitation. Without a stated end time, propose the slot agreed on the call or 30 minutes and say so.
-- **Remember something about the client:** `create_or_update_contact` (pass `contactId`). For a connected CRM, its integration tools (`list_integrations`, then `describe_integration`).
+- **Remember something about the client:** `create_or_update_contact` with the call's `contactId`. For a connected CRM, its integration tools (`list_integrations`, then `describe_integration`).
 - **Product facts** for a reply: `search_docs` / `get_guide` / `search_knowledge`.
 
 Emails, SMS and Viber to the client are **not sent from this plugin**. When the instructions ask for one, write the text for the user to review and send from their own mailbox or the Voice Logica web app, or create a task for the team member with the text.
