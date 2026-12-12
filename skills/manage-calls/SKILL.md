@@ -26,8 +26,9 @@ A call reaches a real person, so it is the user's decision every time.
 
 1. Before you dial, tell the user who will be called (number and name), from which agent and caller ID, and what the agent will say it is calling about. Wait for their clear yes. A yes covers that one call only.
 2. The agent's AI disclosure must be on (`get_agent_settings` section `ai_disclosure`): every call opens by saying that an AI is calling on behalf of the company. If it is off, the call is refused and nothing is dialled; ask the user before you turn it on.
-3. `billing_query` (action `get_subscription`) must show seconds remaining (0 seconds = busy, not a SIP fault).
-4. Then `initiate_call`, and `get_call_result` to report how it went.
+3. If the agent records calls, its greeting (`get_agent_settings` section `welcome`) must tell the person the call is recorded. If it does not, say so and offer to add the line before you dial; do not dial a recorded call without it unless the user confirms the person is told another way.
+4. `billing_query` (action `get_subscription`) must show seconds remaining (0 seconds = busy, not a SIP fault).
+5. Then `initiate_call`, and `get_call_result` to report how it went.
 
 One person per call. Calling a list of people (a campaign, an Excel or CSV list) is not done from this plugin: send the user to the Campaigns page of the Voice Logica web app (https://app.voicelogica.ai/campaigns).
 
