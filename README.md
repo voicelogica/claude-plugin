@@ -20,15 +20,14 @@ Claude asks before anything that reaches other people, costs money or cannot be 
 
 ## Recordings, transcripts and the people on the call
 
-The plugin reads calls, recordings, transcripts and summaries that are already stored in your Voice Logica account, and it can place one call at a time with your agent after you say yes. Those calls involve other people (your callers, customers and team members), so this is what they are told:
+The plugin reads calls, recordings, transcripts and summaries that are already stored in your Voice Logica account, and it can place one call at a time with your agent after you say yes. Those calls involve other people (your callers, customers and team members). This is what they are told, and what the server enforces for this plugin:
 
-- **They hear that an AI is speaking.** Every call with a Voice Logica AI agent opens by saying that an AI is calling or answering on behalf of your company (AI disclosure, EU AI Act article 50). A call from Claude is refused if the agent's AI disclosure is off.
-- **They are told when the call is recorded.** Recording is off unless your company turns it on. When it is on, you must tell the people on the call, as the Recording & Privacy page of the app reminds you: put a recording line in the agent's greeting ("this call is recorded"), turn on the spoken "this call is being recorded" notice for calls between people, and, if you want, give callers a key that stops the recording while the call goes on. Before placing a call, Claude checks that the agent's greeting says the call is recorded, and tells you if it does not.
-- **They can ask for their data.** Your company is the controller of these recordings. Export or erase everything held about one person from their contact in the app; recordings follow the retention period you set. See https://docs.voicelogica.ai/agent-configuration/recording/ and https://legal.voicelogica.ai/privacy.
+- **They hear that an AI is speaking.** Every call placed from Claude opens by saying that an AI is calling on behalf of your company. The server refuses the call, and dials nothing, if the agent's AI disclosure is off.
+- **They hear that the call is recorded.** A recorded call placed from Claude says "this call is being recorded" right after the greeting, unless the greeting already says it. Agents created from Claude say the same sentence on every recorded call they take or make. A call that is not recorded never says it.
+- **Recording goes on only with its notice.** From Claude, recording of calls between people (for the whole company, one user or one extension) is turned on only together with the spoken notice "this call is being recorded", which both sides hear when the call connects. While recording stays on, Claude cannot turn that notice off, nor an agent's recording sentence.
+- **They can stop or ask about the recording.** You can give callers a key that stops the recording while the call goes on, and they can ask your company for what is held about them: export or erase everything for one person from their contact in the app. Recordings are deleted after the retention period you set.
 
-Claude does not start recording anyone on its own: the only recording control it has is pausing or resuming recording on your own live call.
-
-You need a Voice Logica account (free sign-up at https://app.voicelogica.ai). Phone calls need a plan with AI minutes.
+Your company decides which calls are recorded and is the controller of those recordings. For calls set up outside Claude (agents created in the web app, existing settings), the Recording & Privacy page of the app reminds you to tell callers, and the same notices are available there. Claude never records anyone by itself: it can turn recording on only together with its notice, and pause or resume recording on your own live call. See https://docs.voicelogica.ai/agent-configuration/recording/ and https://legal.voicelogica.ai/privacy.
 
 ## Links
 
