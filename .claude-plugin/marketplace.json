@@ -11,8 +11,8 @@
     {
       "name": "voice-logica",
       "source": "./",
-      "description": "Manage Voice Logica AI voice agents, phones, calls, workflows, integrations, SMS setup, and support tickets from Claude Code.",
-      "version": "1.4.0",
+      "description": "Manage Voice Logica AI voice agents, phones, calls, workflows, integrations, SMS setup, and support tickets from Claude Code. People on calls hear that an AI is speaking and are told when the call is recorded.",
+      "version": "1.4.1",
       "category": "productivity",
       "homepage": "https://voicelogica.ai"
     }

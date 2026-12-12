@@ -115,7 +115,7 @@ Skill: `manage-calls`.
 - `get_calls` (add include `aiDialogue` for the turn-by-turn dialogue) / `get_call_statistics`
 - Instructions for AI a team member left on a call: `get_calls` with `llmInstructionsStatus: "pending"`, then `update_call_llm_instructions` (`done` with `result`, `ask` with `text` to put a question to the team member, `dismiss`, `reopen`). Skill: `act-on-call-instructions`, run when the user asks, with their OK for each step.
 - `get_managed_agent_sessions` (tool and orchestration traces)
-- `initiate_call` / `assistant_call`: one person, placed now, after the user confirms who, from which agent and why. The agent's AI disclosure must be on: every call opens by saying an AI is calling. Lists of people (campaigns) are set up in the web app, not here.
+- `initiate_call` / `assistant_call`: one person, placed now, after the user confirms who, from which agent and why. The agent's AI disclosure must be on: every call opens by saying an AI is calling. If the agent records calls, its greeting must also say the call is recorded (skill `manage-calls`). Lists of people (campaigns) are set up in the web app, not here.
 - `set_call_recording` (pause or resume on the user's own live call)
 - `get_compliance_report` (monthly AI disclosure report)
 - `transcribe_audio` (compare speech-to-text on a recording)
